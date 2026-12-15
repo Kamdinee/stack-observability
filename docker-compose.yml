@@ -3,6 +3,29 @@
 # Lancement : docker compose up -d   ->   Grafana sur http://localhost:3000
 
 services:
+
+  service-gestion:
+    build: ./service-gestion
+    container_name: service-gestion
+    ports:
+      - "8081:8080"
+    depends_on:
+      - librairie_db
+    networks:
+      - backend
+
+##base de donnée
+  librairie_db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    volumes:
+      - .sql:/var/sql
+    networks:
+      - backend
+
+##services de l'observabilite
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.167.0
     command: ["--config=/etc/otel/config.yaml"]
@@ -15,6 +38,8 @@ services:
       - loki
       - tempo
       - prometheus
+    networks:
+      - backend
 
   loki:
     image: grafana/loki:3.7.11
@@ -24,6 +49,8 @@ services:
       - loki-data:/loki          # données des logs
     ports:
       - "3100:3100"   # API interrogée par Grafana et le Collector
+    networks:
+      - backend
 
   tempo:
     image: grafana/tempo:2.10.11
@@ -34,6 +61,8 @@ services:
       - tempo-data:/var/tempo    # données des traces
     ports:
       - "3200:3200"   # API interrogée par Grafana
+    networks:
+      - backend
 
   prometheus:
     image: prom/prometheus:v3.5.0
@@ -45,6 +74,8 @@ services:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml
     ports:
       - "9090:9090"   # interface web et API, interrogée par Grafana
+    networks:
+      - backend
 
   grafana:
     image: grafana/grafana:13.4.0
@@ -59,7 +90,13 @@ services:
       - loki
       - tempo
       - prometheus
+    networks:
+      - backend
 
 volumes:
   loki-data:
   tempo-data:
+
+networks:
+  backend:
+    driver: bridge
