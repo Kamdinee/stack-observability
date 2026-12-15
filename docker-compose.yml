@@ -20,8 +20,7 @@ services:
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: password
-    volumes:
-      - .sql:/var/sql
+      POSTGRES_DB: librairie
     networks:
       - backend
 
