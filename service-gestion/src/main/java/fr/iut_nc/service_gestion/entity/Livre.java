@@ -32,7 +32,6 @@ public class Livre {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal prix;
 
-    @Column(nullable = false)
     private String categorie;
 
     @Column(nullable = false)
@@ -43,14 +42,18 @@ public class Livre {
         // Constructeur requis par JPA
     }
 
+    public Livre(String titre, String auteur, BigDecimal prix, int stock) {
+        this(titre, auteur, prix, null, stock);
+    }
+
     public Livre(String titre, String auteur, BigDecimal prix, String categorie, int stock) {
-        validerInformations(titre, auteur, prix, categorie);
+        validerInformations(titre, auteur, prix);
         validerStock(stock);
 
         this.titre = titre.trim();
         this.auteur = auteur.trim();
         this.prix = prix;
-        this.categorie = categorie.trim();
+        this.categorie = normaliserOptionnel(categorie);
         this.stock = stock;
     }
 
@@ -134,23 +137,26 @@ public class Livre {
      * Met à jour les informations descriptives et tarifaires du livre.
      */
     public void mettreAJourInformations(String titre, String auteur, BigDecimal prix, String categorie) {
-        validerInformations(titre, auteur, prix, categorie);
+        validerInformations(titre, auteur, prix);
 
         this.titre = titre.trim();
         this.auteur = auteur.trim();
         this.prix = prix;
-        this.categorie = categorie.trim();
+        this.categorie = normaliserOptionnel(categorie);
     }
 
     // --- Validations internes ---
 
-    private static void validerInformations(String titre, String auteur, BigDecimal prix, String categorie) {
+    private static void validerInformations(String titre, String auteur, BigDecimal prix) {
         validerTexteObligatoire(titre, "Le titre");
         validerTexteObligatoire(auteur, "L'auteur");
-        validerTexteObligatoire(categorie, "La catégorie");
         if (prix == null || prix.compareTo(BigDecimal.ZERO) < 0) {
             throw new DonneesInvalidesException("Le prix doit être supérieur ou égal à 0.");
         }
+    }
+
+    private static String normaliserOptionnel(String valeur) {
+        return (valeur == null || valeur.isBlank()) ? null : valeur.trim();
     }
 
     private static void validerTexteObligatoire(String valeur, String champ) {

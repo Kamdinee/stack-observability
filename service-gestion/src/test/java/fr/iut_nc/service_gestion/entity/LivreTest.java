@@ -60,4 +60,14 @@ class LivreTest {
         assertEquals("Aventure", livre.getCategorie());
         assertEquals(8, livre.getStock());
     }
+
+    @Test
+    void doitConstruireLivreSansCategorieSelonDiagrammeUml() {
+        Livre livre = new Livre("Dune", "Frank Herbert", new BigDecimal("22.50"), 7);
+
+        assertEquals("Dune", livre.getTitre());
+        assertEquals("Frank Herbert", livre.getAuteur());
+        assertEquals(new BigDecimal("22.50"), livre.getPrix());
+        assertEquals(7, livre.getStock());
+    }
 }

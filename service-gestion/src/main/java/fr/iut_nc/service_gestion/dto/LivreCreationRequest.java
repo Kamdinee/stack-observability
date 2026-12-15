@@ -20,7 +20,6 @@ public record LivreCreationRequest(
         @DecimalMin(value = "0.0", message = "Le prix doit être positif ou nul")
         BigDecimal prix,
 
-        @NotBlank(message = "La catégorie est obligatoire")
         @Size(max = 100)
         String categorie,
 
