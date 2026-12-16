@@ -1,4 +1,4 @@
-package fr.iut_nc.service_gestion.entity;
+package fr.iut_nc.service_reservation.entity;
 
 public enum StatutCommande {
     CONFIRMEE,

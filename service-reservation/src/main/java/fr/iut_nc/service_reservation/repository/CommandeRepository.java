@@ -1,6 +1,6 @@
-package fr.iut_nc.service_gestion.repository;
+package fr.iut_nc.service_reservation.repository;
 
-import fr.iut_nc.service_gestion.entity.Commande;
+import fr.iut_nc.service_reservation.entity.Commande;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CommandeRepository extends JpaRepository<Commande, Long> {
