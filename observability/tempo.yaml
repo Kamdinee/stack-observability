@@ -40,4 +40,4 @@ storage:                         # stockage local
 overrides:
   defaults:
     metrics_generator:
-      processors: [service-graphs, span-metrics]
+      processors: [local-blocks, service-graphs, span-metrics]

@@ -1,16 +1,32 @@
-# Image contenant Java 21
-FROM eclipse-temurin:21-jdk
+# Étape 1 : compilation Maven
+FROM eclipse-temurin:21-jdk AS build
 
-# Dossier de travail dans le conteneur
 WORKDIR /app
 
 # Copier les fichiers du projet
 COPY . .
 
-# Donner les permissions au Maven Wrapper
+# Permissions Maven
 RUN chmod +x mvnw
 
-# Compiler et lancer Spring Boot
+# Compiler et créer target/app.jar
+RUN ./mvnw clean package -DskipTests
+
+
+# Étape 2 : exécution de Spring Boot
+FROM eclipse-temurin:21-jdk
+
+WORKDIR /app
+
+# Récupérer le JAR créé à l'étape précédente
+COPY --from=build /app/target/app.jar app.jar
+
+# Télécharger l'agent OpenTelemetry
+ADD https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/latest/download/opentelemetry-javaagent.jar /app/opentelemetry-javaagent.jar
+
+# Activer OpenTelemetry
+ENV JAVA_TOOL_OPTIONS="-javaagent:/app/opentelemetry-javaagent.jar"
+
 EXPOSE 8080
 
-CMD ["./mvnw", "spring-boot:run"]
+CMD ["java", "-jar", "app.jar"]
