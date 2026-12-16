@@ -1,36 +1,78 @@
 # Stack d'observabilité : Collector OpenTelemetry, Loki, Tempo, Prometheus, Grafana.
-# Les microservices Spring Boot seront ajoutés dans ce fichier pendant la réalisation.
+# Microservices Spring Boot : service-gestion (port 8081) et service-reservation (port 8082).
 # Lancement : docker compose up -d   ->   Grafana sur http://localhost:3000
 
 services:
+
+  ## Microservices : chaque service a sa base, et son agent OpenTelemetry envoie
+  ## logs, métriques et traces au Collector (voir le Dockerfile de chaque service).
+  service-gestion:
+    build: ./service-gestion
+    container_name: service-gestion
+    ports:
+      - "8081:8080"
+    environment:
+      OTEL_SERVICE_NAME: service-gestion
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_METRIC_EXPORT_INTERVAL: "10000"     # métriques envoyées toutes les 10 s
+    depends_on:
+      gestion_db:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    restart: on-failure                        # Docker relance le service s'il s'arrête
+    networks:
+      - backend
 
   service-reservation:
     build: ./service-reservation
     container_name: service-reservation
     ports:
       - "8082:8080"
+    environment:
+      GESTION_URL: http://service-gestion:8080
+      OTEL_SERVICE_NAME: service-reservation
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_METRIC_EXPORT_INTERVAL: "10000"
     depends_on:
-      - librairie_db
+      reservation_db:
+        condition: service_healthy
+      service-gestion:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+    restart: on-failure
     networks:
       - backend
 
-  service-gestion:
-    build: ./service-gestion
-    container_name: service-gestion
-    ports:
-      - "8081:8080"
-    depends_on:
-      - librairie_db
-    networks:
-      - backend
-
-##base de donnée
-  librairie_db:
+  ## Bases de données : une par service
+  gestion_db:
     image: postgres:18
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: librairie
+      POSTGRES_DB: gestion
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d gestion"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - backend
+
+  reservation_db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: reservation
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d reservation"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     networks:
       - backend
 

@@ -3,6 +3,8 @@ package fr.iut_nc.service_gestion.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -14,6 +16,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     public record ApiError(
             LocalDateTime timestamp,
@@ -28,6 +32,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> gererRessourceIntrouvable(
             RessourceIntrouvableException ex,
             HttpServletRequest request) {
+        log.warn("Ressource introuvable : {}", ex.getMessage());
         return construireReponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
@@ -35,6 +40,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> gererStockInsuffisant(
             StockInsuffisantException ex,
             HttpServletRequest request) {
+        log.warn("Stock insuffisant : {}", ex.getMessage());
         return construireReponse(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 

@@ -13,6 +13,8 @@ import jakarta.persistence.criteria.Predicate;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class LivreService {
+
+    private static final Logger log = LoggerFactory.getLogger(LivreService.class);
 
     private final LivreRepository livreRepository;
 
@@ -111,12 +115,15 @@ public class LivreService {
     public LivreResponse reserverExemplaires(Long id, int quantite) {
         Livre livre = trouverLivreParId(id);
         livre.reserverExemplaires(quantite);
+        log.info("Réservation de {} exemplaire(s) du livre {} ({}), stock restant : {}",
+                quantite, livre.getId(), livre.getTitre(), livre.getStock());
         return LivreResponse.from(livreRepository.save(livre));
     }
 
     public LivreResponse libererExemplaires(Long id, int quantite) {
         Livre livre = trouverLivreParId(id);
         livre.libererExemplaires(quantite);
+        log.info("Libération de {} exemplaire(s) du livre {} ({})", quantite, livre.getId(), livre.getTitre());
         return LivreResponse.from(livreRepository.save(livre));
     }
 

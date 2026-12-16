@@ -3,14 +3,14 @@ spring:
     name: service-gestion
 
   datasource:
-    url: jdbc:postgresql://librairie_db:5432/librairie
+    url: jdbc:postgresql://gestion_db:5432/gestion
     username: admin
     password: password
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create   # tables recréées à chaque démarrage, puis remplies par data.sql
     defer-datasource-initialization: true
     show-sql: true
 

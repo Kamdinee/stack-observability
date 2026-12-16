@@ -3,14 +3,14 @@ spring:
     name: service-reservation
 
   datasource:
-    url: jdbc:postgresql://librairie_db:5432/librairie
+    url: jdbc:postgresql://reservation_db:5432/reservation
     username: admin
     password: password
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create   # tables recréées à chaque démarrage, puis remplies par data.sql
     defer-datasource-initialization: true
     show-sql: true
 
@@ -20,3 +20,7 @@ spring:
 
 server:
   port: 8080
+
+# Adresse du service de gestion (nom du conteneur dans docker-compose)
+gestion:
+  url: ${GESTION_URL:http://localhost:8081}
