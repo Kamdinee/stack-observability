@@ -8,7 +8,7 @@ services:
     build: ./service-reservation
     container_name: service-reservation
     environment:
-      OTEL_SERVICE_NAME: service-gestion
+      OTEL_SERVICE_NAME: service-reservation
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_TRACES_EXPORTER: otlp
@@ -99,7 +99,7 @@ services:
       - backend
 
   grafana:
-    image: grafana/grafana:13.4.0
+    image: grafana/grafana:12.4.3        # version 12 : plus documentée que la 13
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"        # accès sans connexion en local
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
