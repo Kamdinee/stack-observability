@@ -4,7 +4,44 @@
 
 services:
 
+  ## Test simple : A appelle B. Lancé par défaut, pour valider la stack et le circuit breaker.
+  service-a:
+    build: ./service-a
+    container_name: service-a
+    environment:
+      SERVICE_B_URL: http://service-b:8080
+      OTEL_SERVICE_NAME: service-a
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_METRIC_EXPORT_INTERVAL: "10000"     # métriques envoyées toutes les 10 s
+    ports:
+      - "8091:8080"
+    depends_on:
+      - service-b
+      - otel-collector
+    networks:
+      - backend
+
+  service-b:
+    build: ./service-b
+    container_name: service-b
+    environment:
+      OTEL_SERVICE_NAME: service-b
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_METRIC_EXPORT_INTERVAL: "10000"
+    ports:
+      - "8092:8080"
+    depends_on:
+      - otel-collector
+    networks:
+      - backend
+
+  ## Services de la librairie : pas lancés pendant le test.
+  ## Pour les lancer : docker compose --profile librairie up -d --build
+
   service-reservation:
+    profiles: ["librairie"]
     build: ./service-reservation
     container_name: service-reservation
     environment:
@@ -21,6 +58,7 @@ services:
       - backend
 
   service-gestion:
+    profiles: ["librairie"]
     build: ./service-gestion
     container_name: service-gestion
     environment:
@@ -38,6 +76,7 @@ services:
 
 ##base de donnée
   librairie_db:
+    profiles: ["librairie"]
     image: postgres:18
     environment:
       POSTGRES_USER: admin

@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: service-a
+
+server:
+  port: 8080
+
+# Adresse du service B (nom du conteneur dans docker-compose)
+service-b:
+  url: ${SERVICE_B_URL:http://localhost:8092}
