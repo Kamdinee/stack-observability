@@ -1,7 +1,7 @@
-package fr.iut_nc.service_reservation.service;
+package fr.iut_nc.service_commande.service;
 
-import fr.iut_nc.service_reservation.entity.Commande;
-import fr.iut_nc.service_reservation.repository.CommandeRepository;
+import fr.iut_nc.service_commande.entity.Commande;
+import fr.iut_nc.service_commande.repository.CommandeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

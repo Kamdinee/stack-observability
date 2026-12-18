@@ -1,0 +1,10 @@
+# Dashboards Grafana (chargés automatiquement au démarrage)
+apiVersion: 1
+
+providers:
+  - name: stack-observabilite
+    folder: Stack d'observabilité
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
