@@ -1,6 +1,14 @@
-# Stack d'observabilité : Collector OpenTelemetry, Loki, Tempo, Prometheus, Grafana.
-# Les microservices Spring Boot seront ajoutés dans ce fichier pendant la réalisation.
+# Librairie (microservices Spring Boot) et stack d'observabilité :
+# Collector OpenTelemetry, Loki, Tempo, Prometheus, Grafana.
 # Lancement : docker compose up -d   ->   Grafana sur http://localhost:3000
+
+# Réglages OpenTelemetry communs à tous les services (agent Java)
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_TRACES_EXPORTER: otlp
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_METRIC_EXPORT_INTERVAL: "10000"   # métriques envoyées toutes les 10 s
 
 services:
 
@@ -8,12 +16,8 @@ services:
     build: ./service-commande
     container_name: service-commande
     environment:
+      <<: *otel
       OTEL_SERVICE_NAME: service-commande
-      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
-      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
-      OTEL_TRACES_EXPORTER: otlp
-      OTEL_METRICS_EXPORTER: otlp
-      OTEL_METRIC_EXPORT_INTERVAL: "10000"   # métriques envoyées toutes les 10 s
     ports:
       - "8082:8080"
     depends_on:
@@ -25,12 +29,8 @@ services:
     build: ./service-gestion
     container_name: service-gestion
     environment:
+      <<: *otel
       OTEL_SERVICE_NAME: service-gestion
-      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
-      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
-      OTEL_TRACES_EXPORTER: otlp
-      OTEL_METRICS_EXPORTER: otlp
-      OTEL_METRIC_EXPORT_INTERVAL: "10000"   # métriques envoyées toutes les 10 s
     ports:
       - "8081:8080"
     depends_on:
@@ -38,7 +38,7 @@ services:
     networks:
       - backend
 
-##base de donnée
+  # Base de données de la librairie
   librairie_db:
     image: postgres:18
     environment:
@@ -48,7 +48,7 @@ services:
     networks:
       - backend
 
-##services de l'observabilite
+  # Stack d'observabilité
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.167.0
     command: ["--config=/etc/otel/config.yaml"]
