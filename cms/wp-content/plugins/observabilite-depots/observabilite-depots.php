@@ -113,7 +113,7 @@ function obs_depots_url( $post_id ) {
 }
 
 /**
- * Format lisible du fichier : « PDF · 1,9 Mo », ou « Lien » pour une adresse externe.
+ * Format du fichier : « PDF », ou « Lien » pour une adresse externe.
  *
  * @param int $post_id Dépôt.
  * @return string
@@ -122,10 +122,7 @@ function obs_depots_format( $post_id ) {
 	$id = (int) get_post_meta( $post_id, 'fichier_id', true );
 	if ( $id && get_attached_file( $id ) && file_exists( get_attached_file( $id ) ) ) {
 		$chemin = get_attached_file( $id );
-		$ext    = strtoupper( pathinfo( $chemin, PATHINFO_EXTENSION ) );
-		$taille = size_format( filesize( $chemin ), 1 );
-		$taille = str_replace( array( 'MB', 'KB', 'GB', 'B' ), array( 'Mo', 'Ko', 'Go', 'o' ), $taille );
-		return $ext . ' · ' . str_replace( '.', ',', $taille );
+		return strtoupper( pathinfo( $chemin, PATHINFO_EXTENSION ) );
 	}
 	$url = (string) get_post_meta( $post_id, 'fichier_url', true );
 	if ( '' === $url ) {

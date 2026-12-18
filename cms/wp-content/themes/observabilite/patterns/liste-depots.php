@@ -9,7 +9,7 @@
  * @package observabilite
  */
 ?>
-<!-- wp:query {"queryId":7,"query":{"perPage":4,"pages":0,"offset":0,"postType":"depot","order":"desc","orderBy":"date","inherit":false},"className":"liste-depots"} -->
+<!-- wp:query {"queryId":7,"query":{"perPage":3,"pages":0,"offset":0,"postType":"depot","order":"desc","orderBy":"date","inherit":false},"className":"liste-depots"} -->
 <div class="wp-block-query liste-depots"><!-- wp:post-template -->
 <!-- wp:post-date {"format":"d/m/Y"} /-->
 

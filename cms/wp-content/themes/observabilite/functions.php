@@ -102,11 +102,10 @@ function observabilite_marque( $claire = false ) {
 	$svg = preg_replace( '/ role="img" aria-label="[^"]*"/', '', $svg );
 
 	return sprintf(
-		'<a class="marque" href="%1$s" rel="home">%2$s<span class="marque__nom">%3$s<small>%4$s</small></span></a>',
+		'<a class="marque" href="%1$s" rel="home">%2$s<span class="marque__nom">%3$s</span></a>',
 		esc_url( home_url( '/' ) ),
 		$svg,
-		esc_html( get_bloginfo( 'name' ) ),
-		esc_html( get_bloginfo( 'description' ) )
+		esc_html( get_bloginfo( 'name' ) )
 	);
 }
 

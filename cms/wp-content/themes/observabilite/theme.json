@@ -138,29 +138,20 @@
 				{
 					"slug": "grand",
 					"name": "Grand",
-					"size": "1.75rem",
-					"fluid": {
-						"min": "1.4rem",
-						"max": "1.75rem"
-					}
+					"size": "clamp(1.4rem, 1.1rem + 1.2vw, 1.75rem)",
+					"fluid": false
 				},
 				{
 					"slug": "titre",
 					"name": "Titre",
-					"size": "2.5rem",
-					"fluid": {
-						"min": "1.9rem",
-						"max": "2.5rem"
-					}
+					"size": "clamp(1.75rem, 1.3rem + 2vw, 2.5rem)",
+					"fluid": false
 				},
 				{
 					"slug": "affiche",
 					"name": "Affiche",
-					"size": "3.75rem",
-					"fluid": {
-						"min": "2.4rem",
-						"max": "3.75rem"
-					}
+					"size": "clamp(2.25rem, 1.2rem + 4.4vw, 4.25rem)",
+					"fluid": false
 				}
 			]
 		},

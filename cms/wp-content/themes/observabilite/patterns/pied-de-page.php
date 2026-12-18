@@ -13,7 +13,7 @@
 <div class="wp-block-column" style="flex-basis:55%"><!-- wp:pattern {"slug":"observabilite/marque"} /-->
 
 <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"1rem"}}}} -->
-<p style="margin-top:1rem">Projet tutoré de BUT 3 Informatique, IUT Nancy-Charlemagne, 2026-2027.<br>Kazel Hamidouni, Ilyass Dghissi, Saad Moubine, Kamdine Hassanzadeh, Lucas Vidiri.<br>Tuteur : Oliver Perrin.</p>
+<p style="margin-top:1rem">Kazel Hamidouni, Ilyass Dghissi, Saad Moubine, Kamdine Hassanzadeh, Lucas Vidiri.<br>Tuteur : Olivier Perrin.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
