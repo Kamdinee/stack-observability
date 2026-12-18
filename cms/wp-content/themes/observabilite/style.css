@@ -347,7 +347,8 @@ code, kbd, samp { font-family: var(--wp--preset--font-family--plex-mono); font-s
 .trace-demo__type { font-family: var(--wp--preset--font-family--plex-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--signal); }
 .trace-demo__nom { font-weight: 600; flex: 1; }
 .trace-demo__total, .trace-demo__duree, .trace-demo__axe { font-family: var(--wp--preset--font-family--plex-mono); color: var(--wp--preset--color--gris); }
-.trace-demo__axe { display: flex; justify-content: space-between; font-size: 0.6875rem; margin: 0.7rem 0 0.35rem 38%; padding-right: 4rem; }
+.trace-demo__axe { display: grid; grid-template-columns: 38% 1fr 4rem; font-size: 0.6875rem; margin: 0.7rem 0 0.35rem; }
+.trace-demo__graduations { display: flex; justify-content: space-between; }
 .trace-demo__spans { list-style: none; margin: 0; padding: 0; }
 .trace-demo__spans li { display: grid; grid-template-columns: 38% 1fr 4rem; align-items: center; gap: 0; padding: 0.45rem 0; border-top: 1px dashed var(--wp--preset--color--filet); }
 .trace-demo__service { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 0.75rem; color: var(--wp--preset--color--gris); }
