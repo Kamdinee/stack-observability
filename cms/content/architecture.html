@@ -1,0 +1,155 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Vue d'ensemble</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>En haut, la librairie et ses six services. En bas, la stack d'observabilité. Chaque service envoie ses logs, ses métriques et ses traces à la collecte, qui les répartit entre trois outils de stockage ; Grafana les affiche au développeur.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":{{id:architecture.png}},"sizeSlug":"full","linkDestination":"none","className":"is-style-capture"} -->
+<figure class="wp-block-image size-full is-style-capture"><img src="{{url:architecture.png}}" alt="Schéma de l&#x27;architecture : les six services de la librairie, la file de messages, puis la stack d&#x27;observabilité avec la collecte, Prometheus, Loki, Tempo et Grafana" class="wp-image-{{id:architecture.png}}"/><figcaption class="wp-element-caption">L'application librairie et la stack d'observabilité.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les six services</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Service</th><th>Rôle</th></tr></thead><tbody><tr><td>1 · Point d'entrée</td><td>L'API Gateway. Reçoit toutes les requêtes et les transmet au bon service, après avoir fait vérifier le jeton.</td></tr><tr><td>2 · Authentification</td><td>Vérifie les identifiants, délivre le jeton JWT et confirme sa validité. Les comptes sont créés à l'avance.</td></tr><tr><td>3 · Gestion</td><td>Le catalogue : livres, prix et stock.</td></tr><tr><td>4 · Réservation</td><td>Orchestre l'achat : réserve un exemplaire, appelle le paiement, enregistre la commande.</td></tr><tr><td>5 · Paiement</td><td>Simulé : vérifie le format de la carte et répond accepté ou refusé.</td></tr><tr><td>6 · Notification</td><td>Lit les messages de la file et écrit la confirmation de commande.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Chaque service a sa propre base de données, et aucun ne lit celle d'un autre. Les services communiquent en REST, sauf la notification, qui reçoit ses messages par une file RabbitMQ : la réservation n'a pas à l'attendre.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Connexion et accès aux services</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L'utilisateur se connecte une seule fois et reçoit un jeton. Ensuite, à chaque requête, la Gateway demande au service d'authentification si ce jeton est valide, et seulement après, elle laisse passer la requête.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":{{id:sequence-connexion.png}},"sizeSlug":"full","linkDestination":"none","align":"wide","className":"is-style-capture"} -->
+<figure class="wp-block-image alignwide size-full is-style-capture"><img src="{{url:sequence-connexion.png}}" alt="Diagramme de séquence en dix étapes : connexion avec email et mot de passe, réception du jeton, puis requête avec le jeton, vérification par l&#x27;authentification et transmission au service demandé" class="wp-image-{{id:sequence-connexion.png}}"/><figcaption class="wp-element-caption">Connexion (étapes 1 à 4), puis accès à un service (étapes 5 à 10).</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Si le jeton est absent, invalide ou expiré, la Gateway répond par une erreur 401 et l'utilisateur doit se reconnecter. Pour la stack, chacune de ces étapes devient un morceau de la même trace.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">La stack d'observabilité</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Cinq outils open source, chacun avec un rôle précis. Toute la stack se lance avec Docker Compose.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"grille-cartes","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
+<div class="wp-block-group alignwide grille-cartes"><!-- wp:group {"className":"outil is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group outil is-style-carte"><!-- wp:image {"id":{{id:logo-otel.png}},"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{url:logo-otel.png}}" alt="" class="wp-image-{{id:logo-otel.png}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">OpenTelemetry</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">Collecte</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Un agent ajouté au démarrage de chaque service produit les données, sans toucher au code. Le Collector les reçoit et les trie.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"outil is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group outil is-style-carte"><!-- wp:image {"id":{{id:logo-prometheus.png}},"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{url:logo-prometheus.png}}" alt="" class="wp-image-{{id:logo-prometheus.png}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Prometheus</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">Métriques</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Stocke les valeurs mesurées dans le temps et permet de les interroger.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"outil is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group outil is-style-carte"><!-- wp:image {"id":{{id:logo-loki.png}},"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{url:logo-loki.png}}" alt="" class="wp-image-{{id:logo-loki.png}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Loki</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">Logs</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Stocke les logs de tous les services, retrouvables par service ou par mot-clé.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"outil is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group outil is-style-carte"><!-- wp:image {"id":{{id:logo-tempo.png}},"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{url:logo-tempo.png}}" alt="" class="wp-image-{{id:logo-tempo.png}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Tempo</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">Traces</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Stocke le parcours de chaque requête d'un service à l'autre.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"outil is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group outil is-style-carte"><!-- wp:image {"id":{{id:logo-grafana.png}},"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{url:logo-grafana.png}}" alt="" class="wp-image-{{id:logo-grafana.png}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Grafana</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">Visualisation</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Affiche les trois signaux, les tableaux de bord, et envoie les alertes. Version 12, la mieux documentée.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Résilience</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le paiement est appelé à travers un <strong>circuit breaker</strong>. Quand il échoue trop souvent, le circuit s'ouvre : la réservation arrête de l'appeler pendant un moment et refuse la commande proprement, au lieu d'attendre et de bloquer tout le reste.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>État</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td>Fermé</td><td>Fonctionnement normal : les appels passent.</td></tr><tr><td>Ouvert</td><td>Trop d'échecs récents : les appels sont refusés tout de suite, pendant un temps donné.</td></tr><tr><td>Semi-ouvert</td><td>Quelques appels de test passent. S’ils réussissent, le circuit se referme.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Si un service s'arrête complètement, Docker le relance. La stack, elle, ne répare rien : elle détecte, localise et explique.</p>
+<!-- /wp:paragraph -->

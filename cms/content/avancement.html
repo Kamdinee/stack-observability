@@ -1,0 +1,159 @@
+<!-- wp:group {"className":"frise","layout":{"type":"default"}} -->
+<div class="wp-block-group frise"><!-- wp:group {"className":"etape est-fait","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-fait"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">Jusqu'au 18 décembre 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Analyse des besoins</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Contexte, besoins techniques et métier, acteurs, treize cas d'usage, scénarios de panne et architecture. Présentée en début de semaine 51, rapport final rendu le 18 décembre.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--fait"} -->
+<p class="statut statut--fait">Fait</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-fait","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-fait"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">Semaine 51</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Mise en place de la stack</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Collector, Prometheus, Loki, Tempo et Grafana lancés avec Docker Compose. Premiers services, gestion et réservation, branchés à la stack.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--fait"} -->
+<p class="statut statut--fait">Fait</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-fait","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-fait"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">18 décembre 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Premier test avec les services A et B</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Validation de la stack de bout en bout sur deux services de test, avant de coder la librairie. Détail ci-dessous.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--fait"} -->
+<p class="statut statut--fait">Fait</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-en-cours","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-en-cours"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">Semaine 51</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Site du projet</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Mise en place de ce site, qui réunit les rendus et servira aux dépôts jusqu'à la fin du projet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--en-cours"} -->
+<p class="statut statut--en-cours">En cours</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-a-venir","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-a-venir"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">8 au 19 février 2027</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Développement</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Maquette des tableaux de bord et schéma de la base de données validés avec le tuteur. Services de la librairie, alertes, scénarios de panne et de lenteur.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--a-venir"} -->
+<p class="statut statut--a-venir">À venir</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-a-venir","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-a-venir"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">5 au 9 avril 2027</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Démonstration et soutenance finale</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Les scénarios rejoués en direct : panne, lenteur, paiements refusés, détectés et expliqués avec la stack.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--a-venir"} -->
+<p class="statut statut--a-venir">À venir</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Premier test : les services A et B</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Avant de coder les services de la librairie, nous avons vérifié que la stack fonctionnait sur un cas minimal : un service A qui appelle un service B, à travers un circuit breaker. Aucun des deux ne contient de code d'observabilité.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":{{id:test-trace.png}},"sizeSlug":"full","linkDestination":"none","align":"wide","className":"is-style-capture"} -->
+<figure class="wp-block-image alignwide size-full is-style-capture"><img src="{{url:test-trace.png}}" alt="Trace dans Grafana Tempo : la requête reçue par le service A, l&#x27;appel vers B, puis le traitement dans le service B" class="wp-image-{{id:test-trace.png}}"/><figcaption class="wp-element-caption">Une requête suivie de A jusqu’à B dans Tempo.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:columns {"align":"wide"} -->
+<div class="wp-block-columns alignwide"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:test-lenteur.png}},"sizeSlug":"full","linkDestination":"none","className":"is-style-capture"} -->
+<figure class="wp-block-image size-full is-style-capture"><img src="{{url:test-lenteur.png}}" alt="Trace en erreur : A abandonne au bout de 2 secondes alors que B met 3 secondes" class="wp-image-{{id:test-lenteur.png}}"/><figcaption class="wp-element-caption">B ralenti : A abandonne au bout de 2 s, la trace montre où le temps est passé.</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:test-circuit-breaker.png}},"sizeSlug":"full","linkDestination":"none","className":"is-style-capture"} -->
+<figure class="wp-block-image size-full is-style-capture"><img src="{{url:test-circuit-breaker.png}}" alt="Logs dans Loki : passage du circuit breaker de fermé à ouvert, puis à semi-ouvert" class="wp-image-{{id:test-circuit-breaker.png}}"/><figcaption class="wp-element-caption">B en panne : le circuit s’ouvre, puis passe en semi-ouvert 15 s plus tard.</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p>Résultat : les trois signaux arrivent bien dans Grafana, une requête est suivie d’un service à l’autre, et le circuit breaker réagit comme prévu. Ce montage sert de base pour brancher chaque service de la librairie.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"lien-fleche"} -->
+<p class="lien-fleche"><a href="{{home}}/depots/test-services-a-et-b/">Lire la fiche du test</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Organisation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-points"} -->
+<ul class="wp-block-list is-style-points"><!-- wp:list-item -->
+<li><strong>Trello</strong> pour les tâches : à faire, en cours, terminé, avec un responsable et une échéance par carte.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>GitHub</strong> pour le code : une branche par fonctionnalité, relue par un autre membre avant d'être fusionnée.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Discord</strong> pour les échanges au quotidien.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

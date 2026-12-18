@@ -1,0 +1,331 @@
+<!-- wp:group {"align":"wide","className":"accroche","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide accroche"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Projet tutoré · BUT 3 Informatique · 2026-2027</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Une stack d'observabilité pour une architecture microservices Java</h1>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"className":"accroche__corps"} -->
+<div class="wp-block-columns accroche__corps"><!-- wp:column {"width":"52%"} -->
+<div class="wp-block-column" style="flex-basis:52%"><!-- wp:paragraph {"className":"is-style-chapo"} -->
+<p class="is-style-chapo">Quand une application est découpée en plusieurs services, une panne ou une lenteur devient difficile à expliquer. Nous construisons l'outil qui permet au développeur de voir ce qui se passe : quel service a planté, où une requête perd du temps, et si l'activité de l'application reste normale.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{home}}/le-projet/">Découvrir le projet</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="{{home}}/depots/">Voir les dépôts</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"48%"} -->
+<div class="wp-block-column" style="flex-basis:48%"><!-- wp:pattern {"slug":"observabilite/trace"} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"bande bande--filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bande bande--filet"><!-- wp:columns {"className":"titre-section"} -->
+<div class="wp-block-columns titre-section"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Ce que l'on observe</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Trois signaux, réunis au même endroit</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:paragraph -->
+<p>Chaque service envoie ses logs, ses métriques et ses traces à la stack. Grafana les affiche côte à côte : on passe d'une alerte à la requête concernée, puis aux messages du service en cause.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"signal","layout":{"type":"default"}} -->
+<div class="wp-block-group signal"><!-- wp:image {"id":{{id:signal-logs.png}},"sizeSlug":"full","linkDestination":"none","width":"40px"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{{url:signal-logs.png}}" alt="" class="wp-image-{{id:signal-logs.png}}" style="width:40px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Logs</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Les messages écrits par chaque service : une erreur, une commande refusée, un changement d'état.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"question"} -->
+<p class="question">Que s'est-il passé ?</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"signal","layout":{"type":"default"}} -->
+<div class="wp-block-group signal"><!-- wp:image {"id":{{id:signal-metriques.png}},"sizeSlug":"full","linkDestination":"none","width":"40px"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{{url:signal-metriques.png}}" alt="" class="wp-image-{{id:signal-metriques.png}}" style="width:40px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Métriques</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Des valeurs mesurées dans le temps : nombre de requêtes, temps de réponse, erreurs, mémoire.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"question"} -->
+<p class="question">Est-ce que tout va bien ?</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"signal","layout":{"type":"default"}} -->
+<div class="wp-block-group signal"><!-- wp:image {"id":{{id:signal-traces.png}},"sizeSlug":"full","linkDestination":"none","width":"40px"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{{url:signal-traces.png}}" alt="" class="wp-image-{{id:signal-traces.png}}" style="width:40px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Traces</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le parcours complet d'une requête, service par service, avec le temps passé dans chacun.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"question"} -->
+<p class="question">Où est le problème ?</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"bande bande--filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bande bande--filet"><!-- wp:columns {"className":"titre-section"} -->
+<div class="wp-block-columns titre-section"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Notre approche</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Partir des besoins, pas des outils</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:paragraph -->
+<p>Installer Grafana ne suffit pas à rendre une application observable. Le travail consiste à décider quoi observer, pourquoi, et à vérifier que la stack répond vraiment à ces questions.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"className":"approche"} -->
+<div class="wp-block-columns approche"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Chaque donnée répond à une question</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Nous avons d'abord listé ce qu'un développeur doit pouvoir savoir, côté technique comme côté métier. La stack collecte ce qui sert à y répondre.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">02</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Des scénarios de panne vérifiés</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Service arrêté, paiement refusé, lenteur, mémoire qui augmente : chaque scénario décrit ce qui se passe et ce que la stack doit montrer. Nous les rejouons pour le vérifier.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">03</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Une base réutilisable</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un service se branche à la stack sans modifier son code, grâce à l'agent OpenTelemetry. Ajouter un service revient à ajouter quelques lignes de configuration.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"bande bande--filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bande bande--filet"><!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"width":"42%"} -->
+<div class="wp-block-column" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Architecture</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Six services, une stack</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Une librairie en ligne sert d'application à observer : un point d'entrée, l'authentification, la gestion des livres, la réservation, le paiement et la notification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Chaque service envoie ses données à la stack. Seul le développeur la consulte : le client de la librairie ne la voit jamais.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"lien-fleche"} -->
+<p class="lien-fleche"><a href="{{home}}/architecture/">Voir l'architecture en détail</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"58%"} -->
+<div class="wp-block-column" style="flex-basis:58%"><!-- wp:image {"id":{{id:architecture.png}},"sizeSlug":"full","linkDestination":"none","className":"is-style-capture"} -->
+<figure class="wp-block-image size-full is-style-capture"><img src="{{url:architecture.png}}" alt="Schéma de l&#x27;architecture : six services numérotés au-dessus, la stack d&#x27;observabilité en dessous" class="wp-image-{{id:architecture.png}}"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"bande bande--filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bande bande--filet"><!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Avancement</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Où en est le projet</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"lien-fleche"} -->
+<p class="lien-fleche"><a href="{{home}}/avancement/">Voir le détail de l'avancement</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:group {"className":"frise","layout":{"type":"default"}} -->
+<div class="wp-block-group frise"><!-- wp:group {"className":"etape est-fait","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-fait"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">Jusqu'au 18 décembre 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Analyse des besoins</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Besoins techniques et métier, cas d’usage, scénarios, architecture. Rapport rendu en semaine 51.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--fait"} -->
+<p class="statut statut--fait">Fait</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-fait","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-fait"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">18 décembre 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Premier test de la stack</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Deux services de test, A et B : les traces, les logs et les métriques arrivent dans Grafana, et le circuit breaker fonctionne.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--fait"} -->
+<p class="statut statut--fait">Fait</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-a-venir","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-a-venir"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">8 au 19 février 2027</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Développement</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Les services de la librairie, branchés un par un, puis les tableaux de bord et les alertes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--a-venir"} -->
+<p class="statut statut--a-venir">À venir</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"etape est-a-venir","layout":{"type":"default"}} -->
+<div class="wp-block-group etape est-a-venir"><!-- wp:paragraph {"className":"date"} -->
+<p class="date">5 au 9 avril 2027</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Démonstration et soutenance</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Scénarios de panne rejoués en direct, détectés et expliqués avec la stack.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"statut statut--a-venir"} -->
+<p class="statut statut--a-venir">À venir</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"bande bande--filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bande bande--filet"><!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Dépôts</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Derniers rendus</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"lien-fleche"} -->
+<p class="lien-fleche"><a href="{{home}}/depots/">Tous les dépôts</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:pattern {"slug":"observabilite/liste-depots"} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->

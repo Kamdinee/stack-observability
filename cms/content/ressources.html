@@ -1,0 +1,95 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lancer le projet</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Il faut Git et Docker. Toute la stack se lance avec une seule commande, depuis le dossier du projet :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>git clone https://github.com/Kamdinee/stack-observability.git
+cd stack-observability
+docker compose up -d --build</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Grafana est ensuite accessible sur <code>http://localhost:3000</code>, avec Prometheus, Loki et Tempo déjà configurés comme sources de données.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Rejouer le test des services A et B</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sur la branche <code>test/service-a-b</code> :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code># Un appel normal : A appelle B
+curl http://localhost:8091/api/a/appel
+
+# B ralenti de 3 secondes : A abandonne au bout de 2
+curl "http://localhost:8091/api/a/appel?lenteur=3000"
+
+# B en panne, puis plusieurs appels : le circuit breaker s'ouvre
+curl -X POST "http://localhost:8092/api/b/panne?active=true"
+for i in 1 2 3 4 5 6 7; do curl -s http://localhost:8091/api/a/appel; echo; done</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Dans Grafana, menu <em>Explore</em> : les traces dans Tempo, les logs dans Loki, les métriques dans Prometheus.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Organisation du dépôt</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Dossier</th><th>Contenu</th></tr></thead><tbody><tr><td><code>observability/</code></td><td>Configuration du Collector, de Prometheus, Loki, Tempo et Grafana</td></tr><tr><td><code>service-gestion/</code></td><td>Service de gestion du catalogue (Spring Boot)</td></tr><tr><td><code>service-reservation/</code></td><td>Service de réservation (Spring Boot)</td></tr><tr><td><code>service-a/</code>, <code>service-b/</code></td><td>Les deux services du test, sur la branche <code>test/service-a-b</code></td></tr><tr><td><code>cms/</code></td><td>Ce site : thème, extension des dépôts et environnement WordPress</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Documentation officielle</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Nos fichiers de configuration s'inspirent de la documentation officielle de chaque outil, adaptée à notre architecture.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"is-style-points"} -->
+<ul class="wp-block-list is-style-points"><!-- wp:list-item -->
+<li><a href="https://opentelemetry.io/docs/zero-code/java/agent/">Agent Java OpenTelemetry</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://opentelemetry.io/docs/collector/">OpenTelemetry Collector</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://prometheus.io/docs/">Prometheus</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://grafana.com/docs/loki/latest/">Loki</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://grafana.com/docs/tempo/latest/">Tempo</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://grafana.com/docs/grafana/latest/">Grafana</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://docs.spring.io/spring-boot/">Spring Boot</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://resilience4j.readme.io/docs/circuitbreaker">Resilience4j, circuit breaker</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://docs.docker.com/compose/">Docker Compose</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Glossaire</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Terme</th><th>Définition</th></tr></thead><tbody><tr><td>Log</td><td>Message écrit par un service au moment d'un événement : une erreur, une commande refusée.</td></tr><tr><td>Métrique</td><td>Valeur mesurée régulièrement : nombre de requêtes, temps de réponse, mémoire utilisée.</td></tr><tr><td>Trace</td><td>Parcours complet d'une requête à travers les services.</td></tr><tr><td>Span</td><td>Une étape d'une trace : le passage de la requête dans un service, avec sa durée.</td></tr><tr><td>Collector</td><td>Programme qui reçoit les données de tous les services et les envoie aux bons outils.</td></tr><tr><td>Circuit breaker</td><td>Mécanisme qui arrête d'appeler un service en échec, pour éviter de bloquer les autres.</td></tr><tr><td>API Gateway</td><td>Point d'entrée unique de l'application : toutes les requêtes passent par lui.</td></tr><tr><td>JWT</td><td>Jeton remis après la connexion, présenté à chaque requête pour prouver qui l'on est.</td></tr></tbody></table></figure>
+<!-- /wp:table -->

@@ -1,0 +1,193 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Le contexte</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Une application en microservices est découpée en petits services indépendants qui communiquent entre eux. C'est plus robuste qu'une seule grosse application : un service en panne n'arrête pas forcément les autres, et chacun peut être modifié ou relancé séparément.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>La contrepartie, c'est le diagnostic. Une seule action de l'utilisateur traverse plusieurs services, chacun avec ses propres logs. Quand une commande échoue ou devient lente, il faudrait fouiller chaque service un par un pour comprendre pourquoi.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-encadre","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-encadre"><!-- wp:paragraph {"className":"is-style-surtitre"} -->
+<p class="is-style-surtitre">Problématique</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Comment savoir, en temps réel, si une application microservices fonctionne bien, techniquement et du point de vue métier ?</strong></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Le besoin</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le besoin ne vient pas du client de la librairie, mais du développeur qui fait fonctionner l'application. Nous l'avons séparé en deux : ce qui concerne le fonctionnement des services, et ce qui concerne l'activité de la librairie.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Ce que l’on observe</th><th>Question</th><th>Signal</th></tr></thead><tbody><tr><td>Erreurs par service</td><td>Quel service a planté ?</td><td>Traces, logs</td></tr><tr><td>Latence des requêtes</td><td>Pourquoi cette requête est-elle lente ?</td><td>Métriques, traces</td></tr><tr><td>Mémoire et CPU</td><td>La mémoire augmente-t-elle avec le temps ?</td><td>Métriques</td></tr><tr><td>Disponibilité</td><td>Un service est-il indisponible ?</td><td>Métriques, alertes</td></tr><tr><td>Circuit breaker</td><td>Le paiement est-il isolé après des échecs ?</td><td>Métriques, logs</td></tr></tbody></table><figcaption class="wp-element-caption">Observation technique : le comportement des services dans la durée.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Ce que l’on observe</th><th>Question</th></tr></thead><tbody><tr><td>Commandes</td><td>Combien sont confirmées, refusées pour carte invalide ou pour livre indisponible ?</td></tr><tr><td>Paiements</td><td>La part des paiements refusés reste-t-elle normale ?</td></tr><tr><td>Catalogue</td><td>Quels livres sont en rupture de stock ?</td></tr></tbody></table><figcaption class="wp-element-caption">Observation métier : les fonctionnalités de la librairie remplissent-elles leur rôle ?</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Un système peut être en bonne santé technique tout en ayant un problème métier : aucune erreur dans les logs, alors qu'aucune commande n'aboutit. C'est ce qui justifie les deux angles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Les données techniques sont produites automatiquement par l'agent OpenTelemetry, sans modifier le code des services. Les indicateurs métier demandent d'ajouter quelques lignes, par exemple un compteur de paiements refusés.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les acteurs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":false} -->
+<figure class="wp-block-table"><table><thead><tr><th>Acteur</th><th>Rôle</th><th>Utilise</th></tr></thead><tbody><tr><td>Développeur</td><td>Surveille l'application et diagnostique les problèmes dans Grafana</td><td>La stack</td></tr><tr><td>Système d'alerte</td><td>Prévient le développeur quand un seuil est dépassé</td><td>La stack</td></tr><tr><td>Utilisateur</td><td>Se connecte et achète des livres (simulé par des requêtes)</td><td>La librairie</td></tr><tr><td>Gestionnaire</td><td>Gère le catalogue et les stocks (simulé par des requêtes)</td><td>La librairie</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les cas d'usage</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Treize cas d'usage, en trois groupes. Les six premiers produisent l'activité que la stack observe ; le cœur du projet, ce sont les cas d'usage de la stack.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"grille-cartes","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
+<div class="wp-block-group alignwide grille-cartes"><!-- wp:group {"className":"is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-carte"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">UC1 à UC6</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">L'application</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-sans-puce"} -->
+<ul class="wp-block-list is-style-sans-puce"><!-- wp:list-item -->
+<li>Se connecter</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Consulter le catalogue</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Acheter un livre</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Recevoir une confirmation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Gérer les livres</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Lister et filtrer les livres</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-carte"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">UC7 à UC11</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">La stack, côté technique</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-sans-puce"} -->
+<ul class="wp-block-list is-style-sans-puce"><!-- wp:list-item -->
+<li>Surveiller l'état des services</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Suivre le parcours d'une requête</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Diagnostiquer une lenteur ou une erreur</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Détecter un service indisponible</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Détecter une dégradation progressive</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-carte"><!-- wp:paragraph {"className":"numero"} -->
+<p class="numero">UC12 et UC13</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">La stack, côté métier</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-sans-puce"} -->
+<ul class="wp-block-list is-style-sans-puce"><!-- wp:list-item -->
+<li>Suivre l'activité de la librairie</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Détecter une anomalie métier</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Le périmètre</h2>
+<!-- /wp:heading -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Ce que nous faisons</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-points"} -->
+<ul class="wp-block-list is-style-points"><!-- wp:list-item -->
+<li>Les six services de la librairie</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Les logs, les métriques et les traces dans Grafana</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Des alertes en cas de panne ou d'anomalie</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>La sécurité par jeton et le circuit breaker</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Ce que nous ne faisons pas</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-points"} -->
+<ul class="wp-block-list is-style-points"><!-- wp:list-item -->
+<li>L'inscription : les comptes sont créés à l'avance</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Un vrai paiement et de vrais e-mails : ils sont simulés</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Une interface graphique : on utilise des requêtes de test</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Kubernetes : Docker Compose suffit</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"lien-fleche"} -->
+<p class="lien-fleche"><a href="{{home}}/depots/rapport-analyse-des-besoins/">Lire le rapport d'analyse des besoins</a></p>
+<!-- /wp:paragraph -->

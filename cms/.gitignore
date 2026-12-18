@@ -1,0 +1,4 @@
+# Fichiers générés en local
+wp-content/uploads/
+*.sqlite
+.env

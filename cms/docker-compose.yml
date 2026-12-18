@@ -1,0 +1,67 @@
+# Site du projet (WordPress) en local.
+#   docker compose up -d                                   -> lance le site sur http://localhost:8080
+#   docker compose run --rm wpcli bash scripts/installer.sh -> installe WordPress et le contenu de départ (une seule fois)
+# Ce fichier est indépendant du docker-compose de la stack d'observabilité.
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: racine
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    volumes:
+      - wordpress:/var/www/html
+      - ./wp-content/themes/observabilite:/var/www/html/wp-content/themes/observabilite
+      - ./wp-content/plugins/observabilite-depots:/var/www/html/wp-content/plugins/observabilite-depots
+
+  # Outil en ligne de commande de WordPress, utilisé seulement pour l'installation.
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["outils"]
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      HOME: /tmp
+    working_dir: /var/www/html/projet
+    volumes:
+      - wordpress:/var/www/html
+      - ./wp-content/themes/observabilite:/var/www/html/wp-content/themes/observabilite
+      - ./wp-content/plugins/observabilite-depots:/var/www/html/wp-content/plugins/observabilite-depots
+      - ./scripts:/var/www/html/projet/scripts:ro
+      - ./content:/var/www/html/projet/content:ro
+      - ./media:/var/www/html/projet/media:ro
+
+volumes:
+  db:
+  wordpress:
