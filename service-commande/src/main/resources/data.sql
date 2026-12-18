@@ -1,11 +1,8 @@
-INSERT INTO commande (
-    utilisateur_id,
-    livre_id,
-    prix,
-    statut,
-    motif_refus,
-    date_commande
-) VALUES
+-- Données d'exemple, insérées seulement si la table est vide
+-- (le script est rejoué à chaque démarrage du service)
+INSERT INTO commande (utilisateur_id, livre_id, prix, statut, motif_refus, date_commande)
+SELECT utilisateur_id, livre_id, prix, statut, motif_refus, date_commande::timestamp
+FROM (VALUES
 (1, 1, 12.90, 'CONFIRMEE', NULL, '2026-12-01 10:15:00'),
 (2, 2, 8.50, 'CONFIRMEE', NULL, '2026-12-01 11:30:00'),
 (3, 3, 9.90, 'REFUSEE_STOCK', 'Stock insuffisant', '2026-12-02 09:20:00'),
@@ -37,4 +34,6 @@ INSERT INTO commande (
 (2, 27, 13.90, 'CONFIRMEE', NULL, '2026-12-14 11:15:00'),
 (3, 28, 6.50, 'CONFIRMEE', NULL, '2026-12-14 16:50:00'),
 (4, 29, 9.90, 'PAIEMENT_INDISPONIBLE', 'Erreur lors de la communication avec le service de paiement', '2026-12-15 10:25:00'),
-(5, 30, 8.90, 'CONFIRMEE', NULL, '2026-12-15 17:10:00');
+(5, 30, 8.90, 'CONFIRMEE', NULL, '2026-12-15 17:10:00')
+) AS v(utilisateur_id, livre_id, prix, statut, motif_refus, date_commande)
+WHERE NOT EXISTS (SELECT 1 FROM commande);

@@ -1,4 +1,8 @@
-INSERT INTO livre (titre, auteur, prix, categorie, stock) VALUES
+-- Données d'exemple, insérées seulement si la table est vide
+-- (le script est rejoué à chaque démarrage du service)
+INSERT INTO livre (titre, auteur, prix, categorie, stock)
+SELECT titre, auteur, prix, categorie, stock
+FROM (VALUES
 ('Les Misérables', 'Victor Hugo', 12.90, 'Roman classique', 15),
 ('Le Petit Prince', 'Antoine de Saint-Exupéry', 8.50, 'Conte', 25),
 ('L Étranger', 'Albert Camus', 9.90, 'Roman', 12),
@@ -28,4 +32,6 @@ INSERT INTO livre (titre, auteur, prix, categorie, stock) VALUES
 ('Notre-Dame de Paris', 'Victor Hugo', 13.90, 'Roman classique', 6),
 ('Candide', 'Voltaire', 6.50, 'Philosophie', 19),
 ('La Peste', 'Albert Camus', 9.90, 'Roman', 13),
-('Les Fleurs du mal', 'Charles Baudelaire', 8.90, 'Poésie', 10);
+('Les Fleurs du mal', 'Charles Baudelaire', 8.90, 'Poésie', 10)
+) AS v(titre, auteur, prix, categorie, stock)
+WHERE NOT EXISTS (SELECT 1 FROM livre);
