@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>fr.iut-nc</groupId>
-	<artifactId>service-reservation</artifactId>
+	<artifactId>service-commande</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

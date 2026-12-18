@@ -1,13 +1,13 @@
-package fr.iut_nc.service_reservation;
+package fr.iut_nc.service_commande;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ServiceReservationApplication {
+public class ServiceCommandeApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ServiceReservationApplication.class, args);
+		SpringApplication.run(ServiceCommandeApplication.class, args);
 	}
 
 }

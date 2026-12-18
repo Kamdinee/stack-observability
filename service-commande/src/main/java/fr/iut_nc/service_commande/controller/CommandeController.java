@@ -1,8 +1,8 @@
 
-package fr.iut_nc.service_reservation.controller;
+package fr.iut_nc.service_commande.controller;
 
-import fr.iut_nc.service_reservation.entity.Commande;
-import fr.iut_nc.service_reservation.service.CommandeService;
+import fr.iut_nc.service_commande.entity.Commande;
+import fr.iut_nc.service_commande.service.CommandeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

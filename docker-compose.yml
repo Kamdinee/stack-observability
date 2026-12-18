@@ -4,11 +4,11 @@
 
 services:
 
-  service-reservation:
-    build: ./service-reservation
-    container_name: service-reservation
+  service-commande:
+    build: ./service-commande
+    container_name: service-commande
     environment:
-      OTEL_SERVICE_NAME: service-reservation
+      OTEL_SERVICE_NAME: service-commande
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_TRACES_EXPORTER: otlp

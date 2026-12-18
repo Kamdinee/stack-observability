@@ -1,4 +1,4 @@
-package fr.iut_nc.service_reservation.entity;
+package fr.iut_nc.service_commande.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
