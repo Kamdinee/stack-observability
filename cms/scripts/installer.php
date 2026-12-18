@@ -76,6 +76,14 @@ function obs_contenu( $nom ) {
 }
 
 /**
+ * Premier administrateur du site : auteur des contenus de départ.
+ */
+function obs_auteur() {
+	$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+	return $admins ? (int) $admins[0] : 1;
+}
+
+/**
  * Crée ou met à jour un contenu repéré par son slug.
  */
 function obs_publier( $type, $slug, $donnees ) {
@@ -93,6 +101,7 @@ function obs_publier( $type, $slug, $donnees ) {
 			'post_type'   => $type,
 			'post_name'   => $slug,
 			'post_status' => 'publish',
+			'post_author' => obs_auteur(),
 		),
 		$donnees
 	);
@@ -118,6 +127,7 @@ update_option( 'time_format', 'H:i' );
 update_option( 'start_of_week', 1 );
 update_option( 'default_comment_status', 'closed' );
 update_option( 'default_ping_status', 'closed' );
+update_option( 'WPLANG', 'fr_FR' );
 update_option( 'blog_public', 0 );
 update_option( 'wp_attachment_pages_enabled', 0 ); // Pas de page dédiée pour chaque média. // Pas d'indexation tant que le site n'est pas terminé.
 

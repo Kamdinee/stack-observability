@@ -22,6 +22,28 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Type de contenu « Dépôt » et taxonomie « Type de dépôt ».
  */
 function obs_depots_enregistrer() {
+	// La taxonomie est enregistrée avant le type de contenu : ses adresses (/depots/type/...)
+	// doivent passer avant celles des dépôts (/depots/...).
+	register_taxonomy(
+		'type_depot',
+		'depot',
+		array(
+			'labels'            => array(
+				'name'          => 'Types de dépôt',
+				'singular_name' => 'Type de dépôt',
+				'all_items'     => 'Tous les types',
+				'edit_item'     => 'Modifier le type',
+				'add_new_item'  => 'Ajouter un type',
+				'menu_name'     => 'Types',
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'depots/type', 'with_front' => false ),
+		)
+	);
+
 	register_post_type(
 		'depot',
 		array(
@@ -49,26 +71,6 @@ function obs_depots_enregistrer() {
 			'template'      => array(
 				array( 'core/paragraph', array( 'placeholder' => 'Ce que contient ce dépôt, en deux ou trois phrases.' ) ),
 			),
-		)
-	);
-
-	register_taxonomy(
-		'type_depot',
-		'depot',
-		array(
-			'labels'            => array(
-				'name'          => 'Types de dépôt',
-				'singular_name' => 'Type de dépôt',
-				'all_items'     => 'Tous les types',
-				'edit_item'     => 'Modifier le type',
-				'add_new_item'  => 'Ajouter un type',
-				'menu_name'     => 'Types',
-			),
-			'hierarchical'      => true,
-			'public'            => true,
-			'show_in_rest'      => true,
-			'show_admin_column' => true,
-			'rewrite'           => array( 'slug' => 'depots/type', 'with_front' => false ),
 		)
 	);
 
@@ -206,7 +208,7 @@ function obs_depots_editeur() {
 	wp_enqueue_script(
 		'obs-depots-editeur',
 		plugins_url( 'assets/editeur.js', __FILE__ ),
-		array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-block-editor' ),
+		array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-block-editor', 'wp-html-entities' ),
 		'0.1.0',
 		true
 	);

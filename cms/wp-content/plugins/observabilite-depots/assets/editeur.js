@@ -10,6 +10,7 @@
 	const { useSelect } = wp.data;
 	const { useEntityProp } = wp.coreData;
 	const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
+	const { decodeEntities } = wp.htmlEntities;
 
 	function FichierDepot() {
 		const typeContenu = useSelect( ( select ) => select( 'core/editor' ).getCurrentPostType(), [] );
@@ -30,7 +31,7 @@
 				el(
 					'div',
 					{ style: { display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' } },
-					fichier ? el( 'span', { style: { wordBreak: 'break-all' } }, fichier.title && fichier.title.rendered ? fichier.title.rendered : fichier.source_url ) : null,
+					fichier ? el( 'span', { style: { wordBreak: 'break-all' } }, fichier.title && fichier.title.rendered ? decodeEntities( fichier.title.rendered ) : fichier.source_url ) : null,
 					el(
 						MediaUploadCheck,
 						null,
